@@ -30,7 +30,15 @@ Quem mais consome a API: o **Fliperama (G3)**, que sincroniza o catálogo, baixa
 
 Precisa de **Node.js 24** e **Docker** (para o Postgres).
 
-```bash
+Na raiz do repositório, se ainda não tiver o arquivo `api/.env`, crie-o no PowerShell:
+
+```powershell
+Copy-Item api/.env.example api/.env
+```
+
+Depois, execute na raiz:
+
+```powershell
 npm run install:all      # instala api/ e web/
 npm run db:up            # sobe o Postgres (docker compose, dentro de api/)
 npm run db:migrate       # cria as tabelas
@@ -42,7 +50,7 @@ npm run dev              # sobe a API (porta 3000) e o Portal (porta 5173) junto
 Abra:
 
 - Portal: http://localhost:5173
-- API: http://localhost:3000/health
+- API: abra [http://localhost:3000/health](http://localhost:3000/health) no navegador e confirme que o JSON contém `"banco": "ok"`. Esse campo indica que a API conseguiu consultar o PostgreSQL.
 - Swagger (testar a API no navegador): http://localhost:3000/docs
 
 Veja [`docs/DOCKER-E-TESTES.md`](docs/DOCKER-E-TESTES.md) para o passo a passo completo de Docker, Swagger e o que esperar ver em cada teste.
